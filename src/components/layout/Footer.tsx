@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { EXTERNAL_URLS, FOOTER_GROUPS } from "@/data/navigation";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/components/layout/CookieBanner";
@@ -12,11 +13,12 @@ export function Footer() {
   return (
     <footer className="p-2 min-[1100px]:p-6" aria-label="Site">
       <div className="flex flex-col items-center gap-10 rounded-[48px] min-[1100px]:rounded-[64px] bg-[#000] px-6 pt-8 min-[900px]:gap-14 min-[900px]:px-10 min-[900px]:pt-10">
-        <img
+        <Image
           src="/images/wordmark.png"
           alt=""
           width={3200}
           height={1423}
+          sizes="(min-width: 1152px) 1152px, 100vw"
           className="block h-auto w-full max-w-[1152px]"
           draggable={false}
         />
@@ -29,11 +31,12 @@ export function Footer() {
                 aria-label="Alike"
                 className="inline-flex shrink-0 rounded-sm focus-visible:ring-2 focus-visible:ring-primary-foreground/40 focus-visible:outline-none"
               >
-                <img
+                <Image
                   src="/images/symbol.svg"
                   alt=""
                   width={32}
                   height={32}
+                  unoptimized
                   className="size-8"
                   draggable={false}
                 />
@@ -69,11 +72,12 @@ export function Footer() {
             </div>
           </nav>
 
-          <img
+          <Image
             src="/images/divider.svg"
             alt=""
             width={1152}
             height={1}
+            unoptimized
             className="block h-px w-full"
             draggable={false}
           />
@@ -82,11 +86,11 @@ export function Footer() {
             <div className="flex flex-col items-center gap-x-6 gap-y-2">
               <p className="caption text-sm text-primary-foreground/50 flex items-center font-light gap-2">
                 © 2026 alike, Off Diary LTD{" "}
-                <img
+                <Image
                   src="/images/heart.png"
                   alt=""
-                  width={16}
-                  height={16}
+                  width={20}
+                  height={20}
                   className="size-5 shrink-0 object-cover"
                   draggable={false}
                 />
@@ -107,11 +111,12 @@ export function Footer() {
                 aria-label="Alike on X"
                 className="inline-flex focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-primary-foreground/40 focus-visible:outline-none"
               >
-                <img
+                <Image
                   src="/images/x.svg"
                   alt=""
                   width={24}
                   height={24}
+                  unoptimized
                   className="size-6"
                   draggable={false}
                 />

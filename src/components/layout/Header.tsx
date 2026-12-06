@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -195,9 +196,12 @@ export function Header() {
             className="relative block h-[34px] w-[76px] shrink-0 mb-1"
           >
             <span className="absolute inset-[5.57%_2.23%]">
-              <img
+              <Image
                 src="/images/alike-wordmark.svg"
                 alt=""
+                width={76}
+                height={34}
+                unoptimized
                 className="absolute inset-0 block size-full max-w-none"
                 draggable={false}
               />
@@ -276,11 +280,12 @@ export function Header() {
               Get started
               <span className="claim-arrow">
                 <span className="overflow-hidden">
-                  <img
+                  <Image
                     src="/images/get-started-arrow.svg"
                     alt=""
                     width={16}
                     height={16}
+                    unoptimized
                     className="size-4 max-w-none shrink-0"
                     draggable={false}
                   />
@@ -305,9 +310,12 @@ export function Header() {
               className="relative block h-[34px] w-[76px] shrink-0 mb-1"
             >
               <span className="absolute inset-[5.57%_2.23%]">
-                <img
+                <Image
                   src="/images/alike-wordmark.svg"
                   alt=""
+                  width={76}
+                  height={34}
+                  unoptimized
                   className="absolute inset-0 block size-full max-w-none"
                   draggable={false}
                 />

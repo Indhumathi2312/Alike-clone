@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { MAGAZINE_CARDS } from "@/data/landing";
 import { CarouselArrowIcon } from "@/components/ui/Icons";
@@ -557,11 +558,12 @@ export function MagazineCarouselSection() {
                   role="listitem"
                   aria-hidden={!isPrimaryCopy || undefined}
                 >
-                  <img
+                  <Image
                     src={card.src}
                     alt={isPrimaryCopy ? card.alt : ""}
-                    width="auto"
-                    height="auto"
+                    width={600}
+                    height={600}
+                    sizes="(min-width: 1200px) 29vw, (min-width: 640px) 33vw, 50vw"
                     loading={isPrimaryCopy && cardIdx === 0 ? "eager" : "lazy"}
                     draggable={false}
                     className="aspect-square w-full rounded-28 object-cover border border-black/15"

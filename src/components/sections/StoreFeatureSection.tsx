@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { STORE_FEATURES } from "@/data/landing";
 import { FeaturePlaylist } from "@/components/ui/FeaturePlaylist";
@@ -21,9 +22,12 @@ export function StoreFeatureSection() {
             <div className="flex items-center gap-1">
               <div className="relative h-6 w-[54px] shrink-0" aria-hidden="true">
                 <span className="absolute inset-[5.57%_2.23%]">
-                  <img
+                  <Image
                     src="/images/alike-wordmark-light.svg"
                     alt=""
+                    width={54}
+                    height={24}
+                    unoptimized
                     className="absolute inset-0 block size-full max-w-none rounded-24 border-[0.5px] border-black/15"
                     draggable={false}
                   />

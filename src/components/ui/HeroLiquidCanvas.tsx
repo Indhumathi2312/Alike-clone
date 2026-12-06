@@ -536,6 +536,8 @@ export function HeroLiquidCanvas({
 
   return (
     <div ref={containerRef} className={`overflow-hidden ${className}`}>
+      {/* Raw img element is required for synchronous WebGL texture upload */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={imgRef}
         src={activeSlide?.src}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { FeaturePlaylistItem } from "@/data/landing";
 
 interface FeatureVisualProps {
@@ -228,14 +229,20 @@ export function FeatureVisual({ id, items, active }: FeatureVisualProps) {
         }
 
         return (
-          <img
+          <div
             key={item.title}
-            src={item.poster}
-            alt={isActive ? item.alt : ""}
+            className={visibilityClass}
             aria-hidden={!isActive || undefined}
-            className={`${visibilityClass} object-cover`}
-            draggable={false}
-          />
+          >
+            <Image
+              src={item.poster!}
+              alt={isActive ? item.alt : ""}
+              fill
+              sizes="(min-width: 1100px) 600px, 100vw"
+              className="object-cover"
+              draggable={false}
+            />
+          </div>
         );
       })}
     </div>

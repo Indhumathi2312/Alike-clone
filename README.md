@@ -51,3 +51,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `npm run build` — Create an optimized production build
 - `npm run start` — Start the production server
 - `npm run lint` — Run ESLint
+
+## Deploying on Vercel
+
+This project is pre-configured for zero-config Vercel deployment:
+
+- **Self-hosted Geist font (`geist/font/sans`)**: Bundles `Geist` locally via `next/font/local` with zero external font requests or layout shift.
+- **Vercel Image Optimization**: Uses `next/image` with `avif`/`webp` formats enabled in [next.config.ts](next.config.ts).
+- **SEO & Security Headers**: Includes dynamic `robots.ts`, `sitemap.ts`, `not-found.tsx`, `poweredByHeader: false`, and strict security/cache headers.
+- **Environment variables**: Optional `NEXT_PUBLIC_SITE_URL` (falls back automatically to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`).
+

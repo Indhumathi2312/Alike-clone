@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { getSiteUrl } from "@/lib/site";
 
 export const viewport: Viewport = {
   themeColor: "#FF330F",
 };
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://welcome.alike.page"),
+  metadataBase: siteUrl,
   title:
     "Alike | The best store & link in bio tool for Creators, Designers and Businesses",
   description:
     "Alike is a powerful creator platform to help you build your online presence and earn your first dollar. Build a personalized bio site for your storefront, link in bio, portfolio, or blog. Sell digital products and keep 100% of profits.",
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/images/favicon.svg", type: "image/svg+xml" },
@@ -27,7 +34,7 @@ export const metadata: Metadata = {
       "Alike | The best store & link in bio tool for Creators, Designers and Businesses",
     description:
       "Alike is a powerful creator platform to help you build your online presence and earn your first dollar. Build a personalized bio site for your storefront, link in bio, portfolio, or blog. Sell digital products and keep 100% of profits.",
-    url: "https://welcome.alike.page/",
+    url: "/",
     images: [
       {
         url: "/images/og.png",
@@ -52,19 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geist:wght@400;500;600;700;900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={GeistSans.variable}>
       <body className="bg-background text-foreground antialiased">
         <div className="min-h-dvh bg-background text-foreground">
           <Header />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MARQUEE_PRODUCTS } from "@/data/landing";
 
 function ProductCardList({
@@ -17,11 +18,12 @@ function ProductCardList({
           key={`${isCopy ? "copy" : "main"}-${product.title}`}
           className="flex w-[217.6px] shrink-0 flex-col gap-4"
         >
-          <img
+          <Image
             src={product.src}
             alt=""
             width={218}
             height={218}
+            sizes="218px"
             loading={!isCopy && idx === 0 ? "eager" : "lazy"}
             className="aspect-square w-full rounded-[20px] border-[0.5px] border-black/15 object-cover"
             draggable={false}

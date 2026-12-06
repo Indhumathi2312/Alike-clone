@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { HERO_SLIDES } from "@/data/landing";
 import { EXTERNAL_URLS } from "@/data/navigation";
@@ -102,11 +103,12 @@ export function HeroSection() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-[20px] bg-brand-orange px-6 py-3 font-medium text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 Claim your free domain{" "}
-                <img
+                <Image
                   src="/images/get-started-arrow.svg"
                   alt=""
                   width={16}
                   height={16}
+                  unoptimized
                   draggable={false}
                   className="text-primary-foreground"
                 />

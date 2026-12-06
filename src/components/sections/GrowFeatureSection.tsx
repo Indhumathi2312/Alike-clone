@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { GROW_CARDS } from "@/data/landing";
 
 export function GrowFeatureSection() {
@@ -12,11 +13,12 @@ export function GrowFeatureSection() {
             <div className="flex items-center justify-center gap-1">
               <div className="relative h-7 w-[63px] shrink-0" aria-hidden="true">
                 <span className="absolute inset-[5.57%_2.23%]">
-                  <img
+                  <Image
                     src="/images/alike-wordmark.svg"
                     alt=""
                     width={63}
                     height={28}
+                    unoptimized
                     className="absolute inset-0 block size-full max-w-none"
                     draggable={false}
                   />
@@ -42,9 +44,12 @@ export function GrowFeatureSection() {
           <ul className="grid w-full grid-cols-1 gap-8 min-[900px]:gap-5 min-[1100px]:grid-cols-3">
             {GROW_CARDS.map((card, idx) => (
               <li key={card.title} className="flex min-w-0 flex-col gap-6">
-                <img
+                <Image
                   src={card.src}
                   alt=""
+                  width={720}
+                  height={720}
+                  sizes="(min-width: 1100px) 370px, 100vw"
                   loading={idx === 0 ? "eager" : "lazy"}
                   className="aspect-square w-full rounded-24 border-[0.5px] border-black/15 object-cover"
                   draggable={false}
